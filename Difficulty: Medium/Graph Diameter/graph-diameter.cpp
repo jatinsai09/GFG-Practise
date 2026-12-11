@@ -1,0 +1,40 @@
+class Solution {
+  public:
+    int diameter(vector<vector<int>>& adj) {
+        // Code here
+        int n = adj.size();
+        
+        auto bfs = [&](int src) {
+            vector<int> dist(n, -1);
+            queue<int> q;
+            
+            q.push(src);
+            dist[src] = 0;
+            
+            int far = src;
+            
+            while (!q.empty()) {
+                int u = q.front();
+                q.pop(); 
+                
+                for (auto &v: adj[u]) {
+                    if (dist[v] == -1) {
+                        dist[v] = dist[u] + 1;
+                        q.push(v);
+                    }
+                    
+                    if (dist[v] > dist[far]) {
+                        far = v;
+                    }
+                }
+            }
+            
+            return make_pair(far, dist[far]);
+        };
+        
+        auto p1 = bfs(0);
+        auto p2 = bfs(p1.first);
+        
+        return p2.second;
+    }
+};
